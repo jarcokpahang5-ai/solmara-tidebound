@@ -1,5 +1,9 @@
 # 🌊 Solmara Tidebound
 
+[![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/jarcokpahang5-ai/solmara-tidebound/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/jarcokpahang5-ai/solmara-tidebound/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+
 A roguelike deckbuilder card game for the browser. Sail a branching chart of
 landings — battles, elites, rest coves, shops and treasure — draft a deck of
 Tide, Ember, Gale and Stone cards, trigger suit **Resonances**, collect relics,
