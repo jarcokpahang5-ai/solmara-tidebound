@@ -66,11 +66,12 @@ kbd{background:#123a56;border:1px solid var(--line);border-bottom-width:3px;bord
 .reso .pips{letter-spacing:3px}
 .reso.lit{color:#fff;border-color:var(--gold);box-shadow:0 0 14px rgba(242,193,78,.6)}
 #log{min-height:24px;color:#ffe9a8;font-style:italic;font-size:16px;text-shadow:0 1px 4px #000}
-#hand{display:flex;justify-content:center;align-items:flex-end;margin-top:30px;width:100%;padding:16px 8px 26px}
-.card{width:154px;height:202px;border-radius:14px;padding:10px;position:relative;margin:0 -14px;background:linear-gradient(165deg,#fdf6e0,#e8d9ae);color:#26303a;border:3px solid #8a6d2f;box-shadow:0 12px 26px rgba(0,0,0,.55);transition:transform .16s,box-shadow .16s;transform-origin:50% 120%;text-align:left;flex:none}
-.card:hover,.card.selected{transform:translateY(-34px) rotate(0deg)!important;z-index:20;box-shadow:0 22px 40px rgba(0,0,0,.65)}
+#hand{display:flex;justify-content:center;align-items:flex-end;margin-top:16px;width:100%;padding:20px 8px 22px}
+.card{width:146px;height:208px;border-radius:14px;padding:10px;position:relative;margin:0 -6px;background:linear-gradient(165deg,#fdf6e0,#e8d9ae);color:#26303a;border:3px solid #8a6d2f;box-shadow:0 12px 26px rgba(0,0,0,.55);transition:transform .16s,box-shadow .16s;transform-origin:50% 120%;text-align:left;flex:none}
+.card:hover,.card.selected{transform:translateY(-38px) scale(1.07) rotate(0deg)!important;z-index:20;box-shadow:0 22px 40px rgba(0,0,0,.65)}
 .card.selected{outline:3px solid var(--gold)}
 .card.unaffordable{filter:grayscale(.75) brightness(.75)}
+.card .cost.free{background:radial-gradient(circle at 35% 30%,#c8ffd8,#3fae6a 65%,#1d6b3a);color:#06280f;border-color:#14532d}
 .card .cost{position:absolute;top:-12px;left:-12px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2a93b 65%,#a8640f);color:#331f00;font-weight:bold;font-size:20px;display:flex;align-items:center;justify-content:center;border:2px solid #7a5208;z-index:2}
 .card .cname{font-weight:bold;font-size:15.5px;line-height:1.15;min-height:36px;padding-left:22px}
 .card .art{height:58px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:42px;margin:3px 0;border:1px solid rgba(0,0,0,.25)}
@@ -101,7 +102,33 @@ kbd{background:#123a56;border:1px solid var(--line);border-bottom-width:3px;bord
 .banner{font-size:52px;letter-spacing:4px;color:#fff;text-shadow:0 0 34px #f2c14e}
 .relicRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .relic{border:1px solid var(--gold);border-radius:10px;padding:6px 12px;background:rgba(60,44,8,.6);font-size:14px}
-@media(max-width:900px){h1.title{font-size:40px}.card{width:128px;height:196px;margin:0 -20px}.enemy{width:150px}.enemy .medal{width:104px;height:104px;font-size:58px}}
+@media(max-width:900px){h1.title{font-size:40px}.card{width:128px;height:196px;margin:0 -8px}.enemy{width:150px}.enemy .medal{width:104px;height:104px;font-size:58px}}
+@media(max-width:640px){
+ .topbar{gap:6px;padding:5px 8px;font-size:12px}.topbar .brand{letter-spacing:1px}
+ .pill{padding:2px 7px}.hpbar{width:64px}.iconbtn{padding:3px 7px;font-size:12px}
+ h1.title{font-size:34px;letter-spacing:3px}.subtitle{font-size:15px}
+ .suitChip{max-width:46vw;padding:7px 9px;font-size:11.5px}
+ #combat{padding:4px 4px 0}
+ #enemies{gap:8px;min-height:0;padding-top:8px;width:100%}
+ .enemy{width:min(31vw,150px)}.enemy .medal{width:70px;height:70px;font-size:40px;border-width:2px}
+ .enemy.boss .medal{width:86px;height:86px;font-size:50px}
+ .ename{font-size:13.5px;margin-top:3px}.intent{font-size:12px;padding:1px 8px}
+ .ehp{height:13px}.ehp span{font-size:10.5px;line-height:13px}
+ .statuses{min-height:17px;font-size:11px}
+ #midbar{gap:7px;margin:2px 0 0}.orb{width:44px;height:44px;font-size:16px}
+ #resonance{gap:5px;flex-wrap:wrap;justify-content:center}.reso{padding:2px 6px;font-size:11.5px}
+ .piles{font-size:11.5px}#endturn{padding:9px 16px;font-size:15px}
+ #log{min-height:19px;font-size:13px}
+ #hand{margin-top:6px;padding:14px 2px 12px}
+ .card{height:168px;padding:7px;border-width:2px}
+ .card .cost{width:30px;height:30px;font-size:15px;top:-9px;left:-9px}
+ .card .cname{font-size:12px;min-height:28px;padding-left:16px}
+ .card .art{height:38px;font-size:28px}.card .ctype{font-size:8.5px;letter-spacing:1px}
+ .card .ctext{font-size:11px;line-height:1.25}
+ .card:hover,.card.selected{transform:translateY(-30px) scale(1.38) rotate(0deg)!important}
+ .choices{gap:10px}.panel{padding:14px 12px}.banner{font-size:32px}
+ .node{width:46px;height:46px;margin:-23px 0 0 -23px;font-size:20px}.node small{top:48px;font-size:9.5px}
+}
 </style></head>
 <body>
 <canvas id="bg"></canvas>
@@ -117,7 +144,7 @@ const params=new URLSearchParams(location.search);
 const seed=parseInt(params.get('seed')||'')||Math.floor(Math.random()*1e9);
 let run=null, selected=-1, muted=false, screen='title', logLine='';
 const NODE_ICON={battle:'⚔️',elite:'💀',rest:'🏕️',shop:'🛒',chest:'🎁',boss:'🔔'};
-const NODE_NAME={battle:'Battle',elite:'Elite',rest:'Rest',shop:'Shop',chest:'Treasure',boss:'BOSS'};
+const NODE_NAME={battle:'Battle',elite:'Elite ⚠️',rest:'Rest',shop:'Shop',chest:'Treasure',boss:'BOSS'};
 let AC=null;
 function tone(f,d=0.12,type='sine',g=0.06,slide=0){ if(muted) return;
   try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -159,9 +186,10 @@ function burst(x,y,color='#ffd75e',n=16){for(let i=0;i<n;i++){const d=document.c
   document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translate(${(Math.random()-.5)*190}px,${(Math.random()-.7)*170}px) rotate(${Math.random()*260}deg)`;d.style.opacity='0';});
   setTimeout(()=>d.remove(),850);}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function cardHTML(card,{key=null,cls='',attrs=''}={}){const d=card.def,suit=E.SUITS[d.suit];
+function cardHTML(card,{key=null,cls='',attrs='',effCost=null}={}){const d=card.def,suit=E.SUITS[d.suit];
+  const shown=effCost===null?d.cost:effCost;
   return `<div class="card r-${d.rarity} ${cls}" ${attrs}>
-   <div class="cost">${d.cost}</div>
+   <div class="cost ${shown<d.cost?'free':''}" title="${shown<d.cost?'Free this turn (normally '+d.cost+')':'Energy cost'}">${shown}</div>
    <div class="cname">${esc(d.name)}${card.upgraded?' +':''}</div>
    <div class="art" style="background:linear-gradient(150deg,${suit.color}cc,${suit.color}44)">${d.icon}</div>
    <div class="ctype">${suit.icon} ${suit.name} · ${d.type} · ${d.rarity}</div>
@@ -215,7 +243,7 @@ function renderMap(st){const reach=E.reachable(run);
     const isReach=reach.includes(n),isHere=run.pos&&run.pos.row===n.row&&run.pos.col===n.col;
     return `<button class="node ${n.type} ${isReach?'reachable':''} ${n.done&&!isHere?'done':''}"
       style="left:${p.x}%;top:${p.y}%;${isHere?'border-color:#fff;box-shadow:0 0 20px #fff':''}"
-      data-row="${n.row}" data-col="${n.col}" title="${NODE_NAME[n.type]}">${isHere?'⛵':NODE_ICON[n.type]}<small>${NODE_NAME[n.type]}</small></button>`;}).join('');
+      data-row="${n.row}" data-col="${n.col}" title="${n.type==='elite'?'Elite — a hard fight that guards a relic. Sail in at high HP!':NODE_NAME[n.type]}">${isHere?'⛵':NODE_ICON[n.type]}<small>${NODE_NAME[n.type]}</small></button>`;}).join('');
   st.innerHTML=`<div class="screen" style="justify-content:flex-start">
    <h2 style="color:var(--gold);letter-spacing:3px;margin:6px 0 2px">🗺️ CHART YOUR COURSE</h2>
    <p style="color:var(--dim)">${esc(logLine||'Pick a glowing landing. Elites guard relics; the bell waits at the top.')}</p>
@@ -242,9 +270,14 @@ function renderCombat(st){const cb=run.combat;
   if(cb.weak)pstat.push(`🌀 Weak ${cb.weak}`);if(cb.frail)pstat.push(`🍂 Frail ${cb.frail}`);
   if(cb.freeNext)pstat.push('🪶 Next card free');
   const n=cb.hand.length;
-  const hand=cb.hand.map((c,i)=>{const rot=(i-(n-1)/2)*3.4,lift=Math.abs(i-(n-1)/2)*3;
-    return cardHTML(c,{key:i+1,cls:`${E.canPlay(run,c)?'':'unaffordable'} ${i===selected?'selected':''}`,
-      attrs:`data-hand="${i}" style="transform:rotate(${rot}deg) translateY(${lift}px)"`});}).join('');
+  const avail=Math.min(innerWidth-(innerWidth<=640?44:16),1180); // leave room for card rotation
+  const baseW=innerWidth<=640?104:innerWidth<=900?128:146;
+  const cardW=n?Math.max(84,Math.min(baseW,Math.floor(avail/Math.max(n,5))+22)):baseW;
+  const margin=n>1?Math.max(-24,Math.min(4,(avail-n*cardW)/(2*(n-1)))):0;
+  const hand=cb.hand.map((c,i)=>{const rot=(i-(n-1)/2)*(innerWidth<=640?1.1:2.2),lift=Math.abs(i-(n-1)/2)*2;
+    return cardHTML(c,{key:i<9?i+1:0,effCost:E.effectiveCost(run,c),
+      cls:`${E.canPlay(run,c)?'':'unaffordable'} ${i===selected?'selected':''}`,
+      attrs:`data-hand="${i}" style="width:${cardW}px;margin:0 ${margin}px;transform:rotate(${rot}deg) translateY(${lift}px)"`});}).join('');
   st.innerHTML=`<div class="screen" id="combat">
    <div id="enemies">${enemies}</div>
    <div id="midbar">
@@ -291,9 +324,10 @@ function animateEvents(events){const st=$('#stage');
     if(ev.t==='kill')SFX.coin();
   }}
 function clickCard(i){const cb=run.combat,card=cb.hand[i];if(!card)return;
+  if(innerWidth<=760&&selected!==i){selected=i;SFX.play();render();return;} // tap lifts/expands to read; tap again to play
   if(!E.canPlay(run,card)){logLine='Not enough Energy ⚡';render();return;}
   const alive=cb.enemies.filter(e=>!e.dead);
-  if(E.needsTarget(card)&&alive.length>1){selected=(selected===i?-1:i);SFX.play();render();return;}
+  if(E.needsTarget(card)&&alive.length>1){selected=i;SFX.play();render();return;}
   selected=i;playSelected(cb.enemies.findIndex(e=>!e.dead));}
 function playSelected(target){const events=E.playCard(run,selected,target);selected=-1;
   logLine=describeEvents(events)||'';
@@ -363,8 +397,8 @@ function showHelp(){$('#overlayRoot').innerHTML=`<div class="overlay"><div class
   <p>Sail the chart from bottom to top. Each landing is a battle, elite, rest cove, shop, or treasure — the 🔔 <b>Drowned Bellkeeper</b> waits at the summit. Win battles to draft new cards and grow a deck that resonates.</p>
   <h3>⚔️ Combat</h3><p>Each turn you draw 5 cards and gain 3 ⚡ Energy. Click a card (or press <kbd>1</kbd>–<kbd>9</kbd>) to play it; targeted cards then ask you to click an enemy. <b>Block</b> absorbs damage and resets each turn. Enemy <b>intent</b> badges show exactly what they will do — plan around them! Press <kbd>E</kbd> to end your turn.</p>
   <h3>✨ Resonance</h3><p>Play <b>3 cards of the same suit</b> in one turn to trigger its Resonance: 🌊 Tide draws &amp; energises, 🔥 Ember burns all enemies, 🍃 Gale draws &amp; frees your next card, 🪨 Stone fortifies you.</p>
-  <h3>🎯 Status effects</h3><p>🔥 <b>Burn</b> damages each turn · 🎯 <b>Vulnerable</b> +50% damage taken · 🌀 <b>Weak</b> −25% attack · 🍂 <b>Frail</b> −25% Block · 💪 <b>Strength</b> / 🤸 <b>Dexterity</b> boost attacks / Block · 🌙 <b>Regen</b> heals each turn.</p>
-  <h3>🗺️ The voyage</h3><p>💀 Elites guard <b>relics</b> (permanent powers). 🏕️ Rest to heal or upgrade a card (+). 🛒 Shops sell cards &amp; relics and can remove weak cards. Drafting a lean, synergistic deck beats a bloated one!</p>
+  <h3>🎯 Status effects</h3><p>🔥 <b>Burn</b> damages each turn · 🎯 <b>Vulnerable</b> +50% damage taken · 🌀 <b>Weak</b> −25% attack · 🍂 <b>Frail</b> −25% Block · 💪 <b>Strength</b> / 🤸 <b>Dexterity</b> boost attacks / Block · 🌙 <b>Regen</b> heals each turn. Status numbers are turns and last a full round: <b>Vuln 1</b> boosts your damage for the rest of this turn <i>and</i> your whole next turn, and <b>Weak 1</b> on you weakens your next turn's attacks.</p>
+  <h3>🗺️ The voyage</h3><p>💀 Elites guard <b>relics</b> (permanent powers). 🏕️ Rest to heal or upgrade a card (+). 🛒 Shops sell cards &amp; relics and can remove weak cards. Drafting a lean, synergistic deck beats a bloated one! You recover <b>8 HP</b> after each battle (12 after an elite), and elites never ambush you on the first landings — look for the ⚠️ warning on the chart.</p>
   <p class="keys"><kbd>1</kbd>–<kbd>9</kbd> play card · <kbd>E</kbd>/<kbd>Space</kbd> end turn · <kbd>D</kbd> deck · <kbd>H</kbd> help · <kbd>M</kbd> mute · <kbd>Esc</kbd> close</p>
   <button class="bigbtn" id="closeHelp">Back to the Sea</button></div></div>`;
   $('#closeHelp').onclick=closeOverlay;}
@@ -380,13 +414,14 @@ function showDeck(){if(!run)return;
 $('#overlayRoot').addEventListener('click',e=>{if(e.target.classList.contains('overlay'))closeOverlay();});
 addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeOverlay();selected=-1;if(run&&run.screen==='combat')render();return;}
+  if($('#overlayRoot').firstChild)return; // Help/Deck open: no card/end-turn shortcuts behind it
   if(e.key==='h'||e.key==='H'){showHelp();return;}
   if(e.key==='m'||e.key==='M'){muted=!muted;topbar();return;}
   if(e.key==='d'||e.key==='D'){showDeck();return;}
   if(screen==='title'&&(e.key==='Enter'||e.key===' ')){startRun();return;}
   if(run&&run.screen==='combat'){
     if(e.key==='e'||e.key==='E'||e.key===' '){e.preventDefault();doEndTurn();}
-    const n=parseInt(e.key);if(n>=1&&n<=9&&run.combat.hand[n-1])clickCard(n-1);
+    const n=parseInt(e.key);const idx=n===0?9:n-1;if(n>=0&&n<=9&&run.combat.hand[idx])clickCard(idx);
   }});
 function setupShot(kind){
   if(kind==='title'){screen='title';render();return;}
@@ -396,7 +431,7 @@ function setupShot(kind){
     run.deck.push(E.makeCard('riptide'),E.makeCard('pyre'),E.makeCard('bulwark',true),E.makeCard('flurry'));
     run.relics.push('compass','lantern');run.score=420;run.pearls=118;
     if(kind==='boss'){run.pos={row:8,col:0};run.map[8][0].done=true;E.startCombat(run,'boss');
-      run.combat.enemies[0].hp=86;run.combat.enemies[0].burn=4;run.combat.enemies[0].vuln=2;
+      run.combat.enemies[0].hp=74;run.combat.enemies[0].burn=4;run.combat.enemies[0].vuln=2;
       run.hp=47;logLine='🔔 The Bellkeeper tolls beneath the waves…';}
     else{run.pos={row:4,col:1};E.startCombat(run,'battle');
       run.combat.enemies.forEach((e,i)=>{if(i===0){e.hp=Math.max(8,e.hp-14);e.burn=3;}});

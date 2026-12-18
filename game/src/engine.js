@@ -69,7 +69,7 @@ export const CARDS = [
   C('gemfind','Gemfind','stone',0,'skill','uncommon',{pearls:12,exhaust:true},'Gain {pearls} Pearls. Exhaust.',{pearls:20},'💎'),
 ];
 export const CARD_BY_ID = Object.fromEntries(CARDS.map(c => [c.id, c]));
-export const STARTER_DECK = ['slash','slash','slash','slash','guard','guard','guard','guard','splash','spark'];
+export const STARTER_DECK = ['slash','slash','slash','guard','guard','guard','splash','splash','spark','spark'];
 
 export function cardFx(card) { return card.upgraded ? { ...card.def.fx, ...card.def.up } : card.def.fx; }
 export function cardText(card) {
@@ -100,8 +100,8 @@ export const ENEMIES = {
   golem:   { name:'Coral Golem', icon:'🗿', hp:[55,65], moves:[{kind:'atk',dmg:14},{kind:'def',block:16},{kind:'atk',dmg:18}] },
   siren:   { name:'Tide Siren', icon:'🧜‍♀️', hp:[44,52], moves:[{kind:'atk',dmg:8,hits:2},{kind:'debuff',frail:2},{kind:'buff',str:3},{kind:'atk',dmg:15}] },
   kraken:  { name:'Young Kraken', icon:'🦑', hp:[70,82], moves:[{kind:'atk',dmg:6,hits:3},{kind:'atk',dmg:16},{kind:'def',block:14},{kind:'buff',str:2}] },
-  bellkeeper:{ name:'The Drowned Bellkeeper', icon:'🔔', hp:[128,128], boss:true,
-    moves:[{kind:'atk',dmg:13,hits:2},{kind:'debuff',weak:2},{kind:'atk',dmg:22},{kind:'def',block:20},{kind:'buff',str:3},{kind:'atk',dmg:9,hits:3}] },
+  bellkeeper:{ name:'The Drowned Bellkeeper', icon:'🔔', hp:[112,112], boss:true,
+    moves:[{kind:'atk',dmg:12,hits:2},{kind:'debuff',weak:2},{kind:'atk',dmg:20},{kind:'def',block:20},{kind:'buff',str:2},{kind:'atk',dmg:8,hits:3}] },
 };
 const ENCOUNTERS = {
   early: [['crab'],['gull','gull'],['eel'],['crab','gull']],
@@ -125,6 +125,7 @@ export function newRun(seed) {
       else {
         const roll = rng();
         type = roll < 0.52 ? 'battle' : roll < 0.66 ? 'elite' : roll < 0.78 ? 'rest' : roll < 0.9 ? 'shop' : 'chest';
+        if (type === 'elite' && r < 2) type = 'battle'; // no elite trap before row 2
       }
       row.push({ row: r, col: c, type, done: false });
     }
@@ -186,9 +187,9 @@ function spawnEnemy(run, key, scale) {
 }
 export function startCombat(run, kind) {
   const row = run.pos.row;
-  const tier = kind === 'boss' ? null : kind === 'elite' ? 'elite' : row <= 2 ? 'early' : row <= 5 ? 'mid' : 'late';
+  const tier = kind === 'boss' ? null : kind === 'elite' ? 'elite' : row <= 3 ? 'early' : row <= 5 ? 'mid' : 'late';
   const keys = kind === 'boss' ? ['bellkeeper'] : pick(run, ENCOUNTERS[tier]);
-  const scale = 1 + row * 0.03 + (kind === 'elite' ? 0.1 : 0);
+  const scale = 1 + row * 0.012 + (kind === 'elite' ? 0.05 : 0);
   const drawPile = shuffle(run, run.deck.map(c => ({ ...c })));
   run.combat = {
     kind, enemies: keys.map(k => spawnEnemy(run, k, kind === 'boss' ? 1 : scale)),
@@ -244,7 +245,7 @@ function damageEnemy(run, e, raw, events, source) {
   events.push({ t: 'hit', target: e, amt, blocked, source });
   if (e.hp <= 0 && !e.dead) { e.dead = true; events.push({ t: 'kill', target: e }); run.score += e.def.boss ? 1000 : 40; }
   if (e.def.boss && !e.enraged && e.hp > 0 && e.hp <= e.maxHp / 2) {
-    e.enraged = true; e.str += 3; events.push({ t: 'enrage', target: e });
+    e.enraged = true; e.str += 2; events.push({ t: 'enrage', target: e });
   }
 }
 function damagePlayer(run, raw, events) {
@@ -280,7 +281,7 @@ export function playCard(run, handIdx, targetIdx = 0) {
   for (const e of targets) {
     if (e.dead) continue;
     if (fx.burn) e.burn += fx.burn;
-    if (fx.vuln) e.vuln += fx.vuln;
+    if (fx.vuln) { e.vuln += fx.vuln; e.vulnFresh = (e.vulnFresh || 0) + fx.vuln; }
     if (fx.weak && card.def.type === 'attack') e.weak += fx.weak;
   }
   if (fx.block) { const b = Math.floor((fx.block + cb.dex) * (cb.frail>0?0.75:1)); cb.block += b; events.push({ t: 'block', amt: b }); }
@@ -306,7 +307,7 @@ export function playCard(run, handIdx, targetIdx = 0) {
     if (suit === 'tide') { drawCards(run, n(2), events); cb.energy += n(1); }
     if (suit === 'ember') for (const e of cb.enemies.filter(e => !e.dead)) { damageEnemy(run, e, n(8), events, 'Resonance'); if (!e.dead) e.burn += n(2); }
     if (suit === 'gale') { drawCards(run, n(2), events); cb.freeNext = true; }
-    if (suit === 'stone') { cb.block += n(14); cb.dex += 1; }
+    if (suit === 'stone') { cb.block += n(14); cb.dex += n(1); }
   }
   checkCombatEnd(run, events);
   return events;
@@ -319,7 +320,7 @@ function checkCombatEnd(run, events) {
     const kind = cb.kind;
     const pearls = kind === 'boss' ? 150 : kind === 'elite' ? 55 + Math.floor(run.rng() * 20) : 22 + Math.floor(run.rng() * 14);
     run.pearls += pearls; run.score += kind === 'boss' ? 500 : kind === 'elite' ? 150 : 60;
-    run.hp = Math.min(run.maxHp, run.hp + 4 + (hasRelic(run, 'pearlstring') ? 6 : 0));
+    run.hp = Math.min(run.maxHp, run.hp + (kind === 'elite' ? 12 : 8) + (hasRelic(run, 'pearlstring') ? 6 : 0));
     events.push({ t: 'victory', pearls });
     if (kind === 'boss') { run.over = 'win'; run.screen = 'over'; run.score += run.hp * 5; return; }
     const choices = rollCardChoices(run, kind === 'elite' ? 0.35 : 0.12);
@@ -351,6 +352,10 @@ export function endTurn(run) {
   const cb = run.combat; const events = [];
   if (cb.over) return events;
   cb.discard.push(...cb.hand); cb.hand = [];
+  // Player Weak/Frail tick down at the END of the player's turn, so a
+  // Weak 1 applied by an enemy still weakens your full next turn.
+  if (cb.weak > 0) cb.weak--;
+  if (cb.frail > 0) cb.frail--;
   for (const e of cb.enemies) {
     if (e.dead || run.over) continue;
     if (e.burn > 0) { const b = e.burn; e.hp -= b; events.push({ t: 'burn', target: e, amt: b }); e.burn = Math.max(0, e.burn - 1);
@@ -368,12 +373,13 @@ export function endTurn(run) {
       if (m.frail) cb.frail += m.frail;
       events.push({ t: 'edebuff', target: e, move: m });
     }
-    if (e.vuln > 0) e.vuln--;
+    // Vulnerable applied this player turn (vulnFresh) does not tick yet:
+    // Vuln 1 boosts the rest of this turn AND your whole next turn.
+    if (e.vuln > 0) { const fresh = e.vulnFresh || 0; e.vuln = fresh + Math.max(0, e.vuln - fresh - 1); }
+    e.vulnFresh = 0;
     if (e.weak > 0) e.weak--;
     rollIntent(run, e);
   }
-  if (cb.weak > 0) cb.weak--;
-  if (cb.frail > 0) cb.frail--;
   checkCombatEnd(run, events);
   if (!cb.over && !run.over) events.push(...startTurn(run));
   return events;
@@ -389,7 +395,10 @@ export function restUpgrade(run, deckIdx) {
 export function rollShop(run) {
   const disc = hasRelic(run, 'merchantscale') ? 0.75 : 1;
   const price = base => Math.round(base * disc);
-  const cards = rollCardChoices(run, 0.2).concat(rollCardChoices(run, 0.2)).slice(0, 5)
+  const seen = new Set(); const shopIds = [];
+  for (let guard = 0; shopIds.length < 5 && guard < 40; guard++)
+    for (const id of rollCardChoices(run, 0.2)) if (!seen.has(id) && shopIds.length < 5) { seen.add(id); shopIds.push(id); }
+  const cards = shopIds
     .map(id => ({ id, price: price(CARD_BY_ID[id].rarity === 'rare' ? 150 : CARD_BY_ID[id].rarity === 'uncommon' ? 95 : 60), sold: false }));
   const pool = RELICS.filter(r => !hasRelic(run, r.id));
   run.shop = { cards, relic: pool.length ? { id: pick(run, pool).id, price: price(160), sold: false } : null,
